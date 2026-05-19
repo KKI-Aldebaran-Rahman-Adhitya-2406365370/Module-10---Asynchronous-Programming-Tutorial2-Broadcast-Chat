@@ -21,7 +21,8 @@ async fn main() -> Result<(), tokio_websockets::Error> {
                 match incoming {
                     Some(Ok(msg)) => {
                         if let Some(text) = msg.as_text() {
-                            println!("{}", text);
+                            // Customize signature to the server's metadata message
+                            println!("Aldebaran's Computer | From server: {}", text);
                         }
                     }
                     _ => break,
@@ -36,7 +37,6 @@ async fn main() -> Result<(), tokio_websockets::Error> {
                             ws_stream.send(Message::text(trimmed)).await?;
                         }
                     }
-                    // Break the execution loop if standard input streams close down
                     _ => break,
                 }
             }
